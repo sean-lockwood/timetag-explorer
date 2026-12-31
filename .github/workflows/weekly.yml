@@ -52,4 +52,6 @@ jobs:
         with:
           python-version: '3.14'
       - run: pip install -e . pip-audit
-      - run: pip-audit --skip-editable
+      # Pillow has no patched release for CVE-2026-137940; this package does not use ImageMath.
+      # Remove the exception once a fixed Pillow is available.
+      - run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
